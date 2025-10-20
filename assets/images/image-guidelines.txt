@@ -1,0 +1,17 @@
+This file serves as a placeholder reference for the about section image.
+
+To complete your website:
+1. Add a professional image of your team, office, or company logo
+2. Name it "about-placeholder.jpg"
+3. Place it in this folder (assets/images/)
+4. Recommended dimensions: 600x400 pixels
+5. Optimize the image for web (keep file size under 500KB)
+
+Suggested image types:
+- Team photo in office setting
+- Professional headshots of key personnel
+- Modern office environment
+- Company logo with professional background
+- Industry-related imagery (calculators, documents, business meeting)
+
+Make sure the image represents your company's professionalism and trustworthiness, as this is important for an audit firm's credibility.
