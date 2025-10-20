@@ -8,7 +8,7 @@
     /* Color Palette - Professional audit company colors */
     --primary-color: #2563eb;        /* Professional blue */
     --secondary-color: #1e40af;      /* Darker blue */
-    --accent-color: #3b82f6;         /* Light blue accent */
+    --accent-color: #004e8f;         /* Light blue accent */
     --success-color: #10b981;        /* Green for success states */
     --warning-color: #f59e0b;        /* Orange for warnings */
     --danger-color: #ef4444;         /* Red for errors */
@@ -141,8 +141,8 @@ img {
 
 .btn-secondary {
     background-color: transparent;
-    color: var(--primary-color);
-    border: 2px solid var(--primary-color);
+    color: var(--white);
+    border: 2px solid var(--white);
 }
 
 .btn-secondary:hover {
