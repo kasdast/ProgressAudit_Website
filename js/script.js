@@ -9,6 +9,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeContactForm();
     initializeSmoothScrolling();
     initializeAnimations();
+    initializeFAQ();
     console.log('Progress Audit website initialized successfully');
 });
 
@@ -360,6 +361,166 @@ function initializeAnimations() {
                     transform: none;
                     transition: none;
                 }
+            }
+        `;
+        document.head.appendChild(style);
+    }
+}
+
+// ===== FAQ ACCORDION FUNCTIONALITY =====
+function initializeFAQ() {
+    const faqItems = document.querySelectorAll('.faq-item');
+    
+    faqItems.forEach(item => {
+        const question = item.querySelector('.faq-question');
+        const answer = item.querySelector('.faq-answer');
+        const icon = question.querySelector('i');
+        
+        if (question && answer && icon) {
+            // Initially hide all answers
+            answer.style.maxHeight = '0';
+            answer.style.overflow = 'hidden';
+            answer.style.transition = 'max-height 0.4s ease-out, padding 0.4s ease-out';
+            answer.style.padding = '0 20px';
+            
+            // Add click event to question
+            question.addEventListener('click', function() {
+                const isOpen = answer.style.maxHeight !== '0px' && answer.style.maxHeight !== '';
+                
+                // Close all other FAQ items
+                faqItems.forEach(otherItem => {
+                    if (otherItem !== item) {
+                        const otherAnswer = otherItem.querySelector('.faq-answer');
+                        const otherIcon = otherItem.querySelector('.faq-question i');
+                        
+                        if (otherAnswer && otherIcon) {
+                            otherAnswer.style.maxHeight = '0';
+                            otherAnswer.style.padding = '0 20px';
+                            otherIcon.classList.remove('fa-minus');
+                            otherIcon.classList.add('fa-plus');
+                            otherItem.classList.remove('active');
+                        }
+                    }
+                });
+                
+                // Toggle current item
+                if (isOpen) {
+                    // Close current item
+                    answer.style.maxHeight = '0';
+                    answer.style.padding = '0 20px';
+                    icon.classList.remove('fa-minus');
+                    icon.classList.add('fa-plus');
+                    item.classList.remove('active');
+                } else {
+                    // Open current item - first set padding, then calculate height
+                    answer.style.padding = '16px 20px';
+                    answer.style.maxHeight = (answer.scrollHeight + 40) + 'px'; // Add extra space for padding
+                    icon.classList.remove('fa-plus');
+                    icon.classList.add('fa-minus');
+                    item.classList.add('active');
+                    
+                    // Double-check height after a brief delay to ensure content is measured properly
+                    setTimeout(() => {
+                        if (item.classList.contains('active')) {
+                            answer.style.maxHeight = (answer.scrollHeight + 40) + 'px';
+                        }
+                    }, 50);
+                }
+            });
+            
+            // Add hover effect and cursor pointer
+            question.style.cursor = 'pointer';
+            question.style.transition = 'background-color 0.2s ease';
+            
+            question.addEventListener('mouseenter', function() {
+                if (!item.classList.contains('active')) {
+                    question.style.backgroundColor = 'rgba(0, 0, 0, 0.05)';
+                }
+            });
+            
+            question.addEventListener('mouseleave', function() {
+                question.style.backgroundColor = '';
+            });
+        }
+    });
+
+    // Add CSS styles for FAQ if not already defined
+    if (!document.querySelector('#faq-styles')) {
+        const style = document.createElement('style');
+        style.id = 'faq-styles';
+        style.textContent = `
+            .faq-item {
+                border: 1px solid #e5e7eb;
+                border-radius: 8px;
+                margin-bottom: 12px;
+                overflow: hidden;
+            }
+            
+            .faq-question {
+                display: flex;
+                justify-content: space-between;
+                align-items: center;
+                padding: 16px 20px;
+                background-color: #f9fafb;
+                border-bottom: 1px solid transparent;
+                transition: all 0.2s ease;
+            }
+            
+            .faq-question:hover {
+                background-color: #f3f4f6 !important;
+            }
+            
+            .faq-question h4 {
+                margin: 0;
+                font-size: 16px;
+                font-weight: 600;
+                color: #374151;
+            }
+            
+            .faq-question i {
+                color: #6b7280;
+                font-size: 14px;
+                transition: transform 0.2s ease, color 0.2s ease;
+            }
+            
+            .faq-item.active .faq-question {
+                background-color: #eff6ff;
+                border-bottom-color: #e5e7eb;
+            }
+            
+            .faq-item.active .faq-question h4 {
+                color: #1d4ed8;
+            }
+            
+            .faq-item.active .faq-question i {
+                color: #1d4ed8;
+                transform: rotate(180deg);
+            }
+            
+            .faq-answer {
+                background-color: white;
+                box-sizing: border-box;
+            }
+            
+            .faq-answer p {
+                margin: 0;
+                color: #6b7280;
+                line-height: 1.7;
+                font-size: 15px;
+                word-wrap: break-word;
+                overflow-wrap: break-word;
+            }
+            
+            .contact-faq {
+                flex: 1;
+                max-width: 100%;
+            }
+            
+            .contact-faq h3 {
+                color: #1f2937;
+                margin-bottom: 24px;
+                font-size: 24px;
+                font-weight: 700;
             }
         `;
         document.head.appendChild(style);
