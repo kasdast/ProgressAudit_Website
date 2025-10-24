@@ -192,6 +192,13 @@ img {
     max-width: var(--max-width);
     margin: 0 auto;
     padding: 0 var(--spacing-4);
+    gap: var(--spacing-4);
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-4);
 }
 
 .nav-logo {
@@ -258,6 +265,14 @@ img {
         font-size: var(--font-size-xl);
     }
 
+    .nav-container {
+        position: relative;
+    }
+
+    .nav-right {
+        position: static;
+    }
+
     .nav-menu {
         position: fixed;
         left: -100%;
@@ -294,6 +309,119 @@ img {
 
     .hamburger.active .bar:nth-child(3) {
         transform: translateY(-8px) rotate(-45deg);
+    }
+}
+
+/* ===== LANGUAGE SWITCHER ===== */
+.language-switcher {
+    position: relative;
+    display: inline-block;
+}
+
+.lang-button {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-2);
+    background: none;
+    border: 1px solid var(--gray-300);
+    padding: var(--spacing-2) var(--spacing-3);
+    border-radius: var(--border-radius);
+    cursor: pointer;
+    font-size: var(--font-size-sm);
+    color: var(--gray-700);
+    transition: var(--transition);
+}
+
+.lang-button:hover {
+    background-color: var(--gray-50);
+    border-color: var(--primary-color);
+    color: var(--primary-color);
+}
+
+.lang-button .current-lang {
+    font-weight: 500;
+    min-width: 20px;
+}
+
+.lang-button .fa-chevron-down {
+    transition: transform 0.3s ease;
+    font-size: 0.8em;
+}
+
+.lang-dropdown {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    background-color: var(--white);
+    border: 1px solid var(--gray-200);
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow-lg);
+    min-width: 120px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-10px);
+    transition: all 0.3s ease;
+    z-index: 1001;
+    margin-top: var(--spacing-1);
+}
+
+.language-switcher.active .lang-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.language-switcher.active .lang-button .fa-chevron-down {
+    transform: rotate(180deg);
+}
+
+.lang-dropdown li {
+    list-style: none;
+}
+
+.lang-option {
+    display: block;
+    padding: var(--spacing-3) var(--spacing-4);
+    color: var(--gray-700);
+    text-decoration: none;
+    font-size: var(--font-size-sm);
+    border-bottom: 1px solid var(--gray-100);
+    transition: var(--transition);
+}
+
+.lang-option:hover {
+    background-color: var(--gray-50);
+    color: var(--primary-color);
+}
+
+.lang-dropdown li:last-child .lang-option {
+    border-bottom: none;
+}
+
+.lang-option.active {
+    background-color: var(--primary-color);
+    color: var(--white);
+}
+
+/* Mobile Language Switcher */
+@media (max-width: 768px) {
+    .nav-right {
+        position: relative;
+    }
+    
+    .language-switcher {
+        position: relative;
+        z-index: 1002;
+    }
+    
+    .lang-button {
+        padding: var(--spacing-2);
+        min-width: 45px;
+    }
+    
+    .lang-dropdown {
+        right: 0;
+        min-width: 100px;
     }
 }
 

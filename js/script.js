@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeSmoothScrolling();
     initializeAnimations();
     initializeFAQ();
+    initializeLanguageSwitcher();
     console.log('Progress Audit website initialized successfully');
 });
 
@@ -119,6 +120,153 @@ function initializeSmoothScrolling() {
             }
         });
     });
+}
+
+// ===== LANGUAGE SWITCHER FUNCTIONALITY =====
+function initializeLanguageSwitcher() {
+    const langButton = document.getElementById('langButton');
+    const langDropdown = document.getElementById('langDropdown');
+    const langOptions = document.querySelectorAll('.lang-option');
+    const currentLangSpan = document.querySelector('.current-lang');
+    const languageSwitcher = document.querySelector('.language-switcher');
+    
+    // Language translations
+    const translations = {
+        en: {
+            home: 'Home',
+            services: 'Services',
+            about: 'About Us',
+            contact: 'Contact',
+            heroTitle: 'Professional Auditing Services',
+            heroSubtitle: 'Comprehensive audit solutions for your business success',
+            langCode: 'EN'
+        },
+        ru: {
+            home: 'Главная',
+            services: 'Услуги',
+            about: 'О нас',
+            contact: 'Контакты',
+            heroTitle: 'Профессиональные аудиторские услуги',
+            heroSubtitle: 'Комплексные аудиторские решения для успеха вашего бизнеса',
+            langCode: 'RU'
+        },
+        ky: {
+            home: 'Башкы бет',
+            services: 'Кызматтар',
+            about: 'Биз жөнүндө',
+            contact: 'Байланыш',
+            heroTitle: 'Кесиптик аудиторлук кызматтары',
+            heroSubtitle: 'Бизнесиңиздин ийгилиги үчүн комплекстүү аудиторлук чечимдери',
+            langCode: 'KY'
+        }
+    };
+    
+    // Get current language from localStorage or default to English
+    let currentLang = localStorage.getItem('preferredLanguage') || 'en';
+    
+    // Initialize language switcher
+    if (langButton && langDropdown && languageSwitcher) {
+        // Set initial language
+        updateLanguage(currentLang);
+        
+        // Toggle dropdown
+        langButton.addEventListener('click', function(e) {
+            e.stopPropagation();
+            languageSwitcher.classList.toggle('active');
+            
+            // Update aria-expanded for accessibility
+            const isExpanded = languageSwitcher.classList.contains('active');
+            langButton.setAttribute('aria-expanded', isExpanded);
+        });
+        
+        // Keyboard navigation
+        langButton.addEventListener('keydown', function(e) {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                langButton.click();
+            } else if (e.key === 'Escape') {
+                languageSwitcher.classList.remove('active');
+                langButton.setAttribute('aria-expanded', 'false');
+            }
+        });
+        
+        // Handle language selection
+        langOptions.forEach(option => {
+            option.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const selectedLang = this.getAttribute('data-lang');
+                if (selectedLang !== currentLang) {
+                    currentLang = selectedLang;
+                    updateLanguage(selectedLang);
+                    localStorage.setItem('preferredLanguage', selectedLang);
+                }
+                
+                languageSwitcher.classList.remove('active');
+            });
+        });
+        
+        // Close dropdown when clicking outside
+        document.addEventListener('click', function(event) {
+            if (!languageSwitcher.contains(event.target)) {
+                languageSwitcher.classList.remove('active');
+            }
+        });
+    }
+    
+    function updateLanguage(lang) {
+        const translation = translations[lang];
+        if (!translation) return;
+        
+        // Update current language display
+        if (currentLangSpan) {
+            currentLangSpan.textContent = translation.langCode;
+        }
+        
+        // Update navigation links with smooth transition
+        const navLinks = document.querySelectorAll('.nav-link');
+        const navTargets = ['home', 'services', 'about', 'contact'];
+        
+        navLinks.forEach((link, index) => {
+            if (navTargets[index] && translation[navTargets[index]]) {
+                // Add a subtle fade effect during language change
+                link.style.opacity = '0.7';
+                setTimeout(() => {
+                    link.textContent = translation[navTargets[index]];
+                    link.style.opacity = '1';
+                }, 150);
+            }
+        });
+        
+        // Update hero section if available
+        const heroTitle = document.querySelector('.hero-content h1, .hero h1, h1');
+        const heroSubtitle = document.querySelector('.hero-content p, .hero p, .hero .subtitle');
+        
+        if (heroTitle && translation.heroTitle) {
+            heroTitle.textContent = translation.heroTitle;
+        }
+        
+        if (heroSubtitle && translation.heroSubtitle) {
+            heroSubtitle.textContent = translation.heroSubtitle;
+        }
+        
+        // Update page title
+        if (translation.heroTitle) {
+            document.title = `Progress Audit - ${translation.heroTitle}`;
+        }
+        
+        // Update active state in dropdown
+        langOptions.forEach(option => {
+            option.classList.remove('active');
+            if (option.getAttribute('data-lang') === lang) {
+                option.classList.add('active');
+            }
+        });
+        
+        // Update document language attribute
+        document.documentElement.setAttribute('lang', lang);
+    }
 }
 
 // ===== CONTACT FORM HANDLING =====
